@@ -2,7 +2,15 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Shuffle, ArrowLeft, MapPin, Users, Truck, Train } from "lucide-react";
+import {
+	Shuffle,
+	ArrowLeft,
+	MapPin,
+	Users,
+	Truck,
+	Train,
+	X,
+} from "lucide-react";
 
 const LOCATIONS = [
 	{
@@ -255,6 +263,7 @@ export default function Randomizer() {
 		yellow: [],
 	});
 	const [isAnimating, setIsAnimating] = useState(false);
+	const [selectedItem, setSelectedItem] = useState<Item | null>(null);
 
 	// Load saved randomized items from localStorage on mount
 	useEffect(() => {
@@ -267,6 +276,16 @@ export default function Randomizer() {
 			// Ignore parse errors
 		}
 	}, []);
+
+	// Close modal on Escape key
+	useEffect(() => {
+		if (!selectedItem) return;
+		const handleKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "Escape") setSelectedItem(null);
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+	}, [selectedItem]);
 
 	const shuffleArray = <T,>(array: T[]): T[] => {
 		const shuffled = [...array];
@@ -560,17 +579,56 @@ export default function Randomizer() {
 						</h2>
 						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
 							{currentList.map((item, index) => (
-								<div
+								<button
 									key={index}
-									className="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg p-3 text-center text-gray-700 dark:text-gray-300 text-sm font-medium"
+									type="button"
+									onClick={() => setSelectedItem(item)}
+									className="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg p-3 text-center text-gray-700 dark:text-gray-300 text-sm font-medium cursor-pointer transition-all duration-200 hover:border-gray-400 dark:hover:border-gray-500 hover:shadow-md hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
 								>
 									{item.name}
-								</div>
+								</button>
 							))}
 						</div>
 					</div>
 				</div>
 			</div>
+
+			{/* Item Detail Modal */}
+			{selectedItem && (
+				<div
+					className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
+					onClick={() => setSelectedItem(null)}
+					role="dialog"
+					aria-modal="true"
+					aria-labelledby="item-modal-title"
+				>
+					<div
+						className="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6"
+						onClick={(e) => e.stopPropagation()}
+					>
+						<button
+							type="button"
+							onClick={() => setSelectedItem(null)}
+							aria-label="Close"
+							className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+						>
+							<X className="w-6 h-6" />
+						</button>
+						<div className="flex items-center gap-2 mb-4 pr-8">
+							<span className={`w-1 h-7 ${accentColor.bg} rounded`}></span>
+							<h3
+								id="item-modal-title"
+								className="text-2xl font-bold text-gray-800 dark:text-white"
+							>
+								{selectedItem.name}
+							</h3>
+						</div>
+						<p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+							{selectedItem.condition}
+						</p>
+					</div>
+				</div>
+			)}
 
 			<style jsx>{`
 				@keyframes fade-in {
