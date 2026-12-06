@@ -45,8 +45,10 @@ export interface SavedState {
   mode: "random" | "first-game";
 }
 
-function god(name: GodName, power: string): God {
-  const summary = power.slice(0, power.indexOf(".") + 1);
+function god(name: GodName, power: string, sentences = 1): God {
+  let end = 0;
+  for (let i = 0; i < sentences; i++) end = power.indexOf(".", end) + 1;
+  const summary = power.slice(0, end);
   return { name, summary, power };
 }
 
@@ -82,10 +84,12 @@ export const GODS: God[] = [
   god(
     "Hera",
     "When you dedicate a temple to Hera, take a foundation stone from the supply and put it in your bag. If you draw this foundation stone on a later turn, you may add it to the base of any temple you establish or elevate that turn.",
+    2,
   ),
   god(
     "Hermes",
     "When you dedicate a temple to Hermes, do not return any leftover stones to your bag. Instead, immediately draw 2 additional stones from your bag and complete another Move and Build phase following the normal rules. Then complete the Draw phase as normal. If you cannot draw the full 2 additional stones, you trigger the game end, but you may finish this turn.",
+    2,
   ),
   god(
     "Hestia",

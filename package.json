@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-default-type=module \"src/**/*.test.ts\""
+    "test": "node --test --no-warnings=MODULE_TYPELESS_PACKAGE_JSON \"src/**/*.test.ts\""
+  },
+  "engines": {
+    "node": ">=22.18"
   },
   "dependencies": {
     "lucide-react": "^0.544.0",

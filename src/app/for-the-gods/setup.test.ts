@@ -34,6 +34,12 @@ test("GODS has the 12 gods, unique, each with summary and power", () => {
   }
 });
 
+test("Hermes and Hera summaries include the actual benefit", () => {
+  const sum = (n: string) => GODS.find((g) => g.name === n)!.summary;
+  assert.ok(sum("Hermes").includes("2 additional stones"));
+  assert.ok(sum("Hera").includes("later turn"));
+});
+
 test("godCountFor", () => {
   assert.equal(godCountFor(2), 4);
   assert.equal(godCountFor(3), 5);

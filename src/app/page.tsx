@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <div className="font-sans flex items-center justify-center min-h-screen p-8 bg-gray-50 dark:bg-gray-900">
       <main className="w-full max-w-5xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Railroad Tiles Card */}
           <Link 
             href="/railroad-tiles"

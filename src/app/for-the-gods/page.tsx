@@ -20,10 +20,10 @@ const PLAYERS_KEY = "for-the-gods-players";
 const PLAYER_COUNTS: PlayerCount[] = [2, 3, 4];
 
 const SWATCH: Record<string, string> = {
-	orange: "bg-orange-500",
-	blue: "bg-blue-500",
-	magenta: "bg-fuchsia-500",
-	green: "bg-green-500",
+	orange: "bg-amber-700",
+	blue: "bg-blue-900",
+	magenta: "bg-fuchsia-800",
+	green: "bg-green-700",
 };
 
 export default function ForTheGods() {
@@ -192,6 +192,7 @@ export default function ForTheGods() {
 								</h3>
 								<div className="flex items-center gap-3">
 									<span
+										role="img"
 										className={`w-6 h-6 rounded-full ${SWATCH[faction.colour]}`}
 										aria-label={faction.colour}
 									></span>
@@ -243,7 +244,7 @@ export default function ForTheGods() {
 											{item.letter}
 										</span>
 										<span className="text-sm text-gray-600 dark:text-gray-400">
-											{item.tokens[0]} &amp; {item.tokens[1]}
+											Gold {item.tokens[0]} &amp; {item.tokens[1]}
 										</span>
 										<span className="text-lg">{item.god.name}</span>
 										<span className="text-sm font-normal">{item.god.summary}</span>
@@ -299,7 +300,7 @@ export default function ForTheGods() {
 					onClick={() => setSelectedGod(null)}
 					role="dialog"
 					aria-modal="true"
-					aria-labelledby="item-modal-title"
+					aria-labelledby="god-modal-title"
 				>
 					<div
 						className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6"
@@ -316,7 +317,7 @@ export default function ForTheGods() {
 						<div className="flex items-center gap-2 mb-4 pr-8">
 							<span className="w-1 h-7 bg-blue-500 rounded"></span>
 							<h3
-								id="item-modal-title"
+								id="god-modal-title"
 								className="text-2xl font-bold text-gray-800 dark:text-white"
 							>
 								{selectedGod.name}
