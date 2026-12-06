@@ -246,7 +246,17 @@ export default function ForTheGods() {
 										<span className="text-sm text-gray-600 dark:text-gray-400">
 											Gold {item.tokens[0]} &amp; {item.tokens[1]}
 										</span>
-										<span className="text-lg">{item.god.name}</span>
+										<span className="flex items-center gap-2 text-lg">
+											{/* eslint-disable-next-line @next/next/no-img-element */}
+											<img
+												src={`/for-the-gods/gods/${item.god.name.toLowerCase()}.png`}
+												alt=""
+												width={40}
+												height={40}
+												className="w-[40px] h-[40px] shrink-0"
+											/>
+											{item.god.name}
+										</span>
 										<span className="text-sm font-normal">{item.god.summary}</span>
 									</button>
 								))}
@@ -285,7 +295,17 @@ export default function ForTheGods() {
 									onClick={() => setSelectedGod(g)}
 									className="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg p-3 text-center text-gray-700 dark:text-gray-300 text-sm font-medium cursor-pointer transition-all duration-200 hover:border-gray-400 dark:hover:border-gray-500 hover:shadow-md hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
 								>
-									{g.name}
+									<span className="flex items-center justify-center gap-2">
+										{/* eslint-disable-next-line @next/next/no-img-element */}
+										<img
+											src={`/for-the-gods/gods/${g.name.toLowerCase()}.png`}
+											alt=""
+											width={24}
+											height={24}
+											className="w-[24px] h-[24px] shrink-0"
+										/>
+										{g.name}
+									</span>
 								</button>
 							))}
 						</div>
@@ -316,6 +336,14 @@ export default function ForTheGods() {
 						</button>
 						<div className="flex items-center gap-2 mb-4 pr-8">
 							<span className="w-1 h-7 bg-blue-500 rounded"></span>
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img
+								src={`/for-the-gods/gods/${selectedGod.name.toLowerCase()}.png`}
+								alt=""
+								width={48}
+								height={48}
+								className="w-[48px] h-[48px] shrink-0"
+							/>
 							<h3
 								id="god-modal-title"
 								className="text-2xl font-bold text-gray-800 dark:text-white"
