@@ -40,6 +40,23 @@ export default function Home() {
               </p>
             </div>
           </Link>
+          {/* For the Gods! Card */}
+          <Link 
+            href="/for-the-gods"
+            className="group block bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500"
+          >
+            <div className="flex flex-col gap-4">
+              <div className="w-16 h-16 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <Shuffle className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+              </div>
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">
+                For the Gods!
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                Randomize setup for a new For the Gods! game.
+              </p>
+            </div>
+          </Link>
         </div>
       </main>
     </div>
