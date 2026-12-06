@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Shuffle, ArrowLeft, Crown, RefreshCw, BookOpen, X } from "lucide-react";
 import {
@@ -31,6 +31,18 @@ export default function ForTheGods() {
 	const [state, setState] = useState<SavedState | null>(null);
 	const [isAnimating, setIsAnimating] = useState(false);
 	const [selectedGod, setSelectedGod] = useState<God | null>(null);
+	const drawTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	const cancelDraw = () => {
+		if (drawTimer.current) clearTimeout(drawTimer.current);
+		drawTimer.current = null;
+		setIsAnimating(false);
+	};
+
+	// Cancel any pending draw on unmount
+	useEffect(() => () => {
+		if (drawTimer.current) clearTimeout(drawTimer.current);
+	}, []);
 
 	// Load saved state from localStorage on mount (never during render)
 	useEffect(() => {
@@ -70,6 +82,7 @@ export default function ForTheGods() {
 
 	const handlePlayerCount = (p: PlayerCount) => {
 		if (p === playerCount) return;
+		cancelDraw();
 		setPlayerCount(p);
 		setState(null);
 		try {
@@ -81,8 +94,10 @@ export default function ForTheGods() {
 	};
 
 	const generate = (mode: SavedState["mode"]) => {
+		if (drawTimer.current) clearTimeout(drawTimer.current);
 		setIsAnimating(true);
-		setTimeout(() => {
+		drawTimer.current = setTimeout(() => {
+			drawTimer.current = null;
 			save({
 				playerCount,
 				gods: mode === "random" ? drawGods(playerCount) : [...FIRST_GAME_GODS[playerCount]],
