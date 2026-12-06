@@ -103,8 +103,8 @@ export const GODS: God[] = [
 
 export const FACTIONS: Faction[] = [
   { name: "Orpheans", colour: "orange", symbol: "lyre" },
-  { name: "Hippocreneans", colour: "blue", symbol: "horse" },
-  { name: "Ichthyans", colour: "magenta", symbol: "fish" },
+  { name: "Hippocreneans", colour: "blue", symbol: "winged horse" },
+  { name: "Ichthyans", colour: "magenta", symbol: "two fish" },
   { name: "Kriosians", colour: "green", symbol: "ram" },
 ];
 
