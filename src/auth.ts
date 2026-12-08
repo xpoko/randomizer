@@ -3,7 +3,7 @@ import Google from "next-auth/providers/google";
 import { isEmailAllowed } from "@/lib/allowlist";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  providers: [Google],
+  providers: [Google({ authorization: { params: { prompt: "select_account" } } })],
   session: { strategy: "jwt" },
   pages: { signIn: "/signin", error: "/signin" },
   callbacks: {

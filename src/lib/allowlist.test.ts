@@ -30,3 +30,6 @@ test("no substring or prefix matching", () => {
   assert.equal(isEmailAllowed("end@example.com", true, "friend@example.com"), false);
   assert.equal(isEmailAllowed("friend@example.co", true, "friend@example.com"), false);
 });
+test("still matches with trailing commas and blank entries", () => {
+  assert.equal(isEmailAllowed("friend@example.com", true, ",friend@example.com, ,,"), true);
+});
