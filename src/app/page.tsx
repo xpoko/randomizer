@@ -1,10 +1,25 @@
 import Link from "next/link";
 import { Shuffle } from "lucide-react";
+import { signOut } from "@/auth";
 
 export default function Home() {
   return (
     <div className="font-sans flex items-center justify-center min-h-screen p-8 bg-gray-50 dark:bg-gray-900">
       <main className="w-full max-w-5xl">
+        <form
+          className="flex justify-end mb-4"
+          action={async () => {
+            "use server";
+            await signOut({ redirectTo: "/signin" });
+          }}
+        >
+          <button
+            type="submit"
+            className="text-sm text-gray-500 dark:text-gray-400 hover:underline"
+          >
+            Sign out
+          </button>
+        </form>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Railroad Tiles Card */}
           <Link 
